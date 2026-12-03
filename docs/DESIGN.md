@@ -1,7 +1,7 @@
 # CentSort: Design Document
 
 **Team:** Hadar Lavinsky (1 student)
-**Live app:** _to be added after deployment_ · **GitHub:** _to be added_
+**Live app:** _to be added after deployment_ · **GitHub:** <https://github.com/hadarlavinsky/centsort>
 
 ---
 
