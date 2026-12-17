@@ -10,6 +10,7 @@ import { MonthSummary } from "@/components/MonthSummary";
 import { useToast } from "@/components/hooks/use-toast";
 import { getCategoryStyle, formatMoney } from "@/lib/categories";
 import { NewExpense } from "@/types/models";
+import { DEMO_MODE } from "@/lib/demo";
 import {
   Dialog,
   DialogContent,
@@ -52,7 +53,9 @@ export default function Dashboard() {
     setMonthOffset((y - now.getFullYear()) * 12 + (m - 1 - now.getMonth()));
     toast({
       title: `${style.emoji} Sorted into ${style.label}`,
-      description: `${formatMoney(Number(saved.amount))} at ${saved.store}`,
+      description: `${formatMoney(Number(saved.amount))} at ${saved.store}${
+        DEMO_MODE ? " (demo mode: sorted by keyword rules, not OpenAI)" : ""
+      }`,
     });
   };
 

@@ -3,7 +3,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LoadingSkeleton } from "./LoadingSkeleton";
 
-const PUBLIC_ROUTES = ["/"];
+const PUBLIC_ROUTES = ["/", "/setup-status"];
 const DEFAULT_AUTHENTICATED_ROUTE = "/dashboard";
 const DEFAULT_PUBLIC_ROUTE = "/";
 

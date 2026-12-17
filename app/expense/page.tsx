@@ -20,6 +20,7 @@ import { useExpenseManager } from "@/hooks/useExpenseManager";
 import { useToast } from "@/components/hooks/use-toast";
 import { CATEGORY_LIST, CATEGORY_STYLES, dateString } from "@/lib/categories";
 import { cn } from "@/lib/utils";
+import { DEMO_MODE } from "@/lib/demo";
 
 function ExpenseDetails() {
   const params = useSearchParams();
@@ -42,7 +43,12 @@ function ExpenseDetails() {
     try {
       setUploading(true);
       await uploadReceipt(file);
-      toast({ title: "✅ Receipt saved", description: "The photo is stored safely." });
+      toast({
+        title: "✅ Receipt saved",
+        description: DEMO_MODE
+          ? "Demo mode: the photo stays in this browser only and is not uploaded."
+          : "The photo is stored safely.",
+      });
     } catch (err: any) {
       toast({
         title: "❌ Upload failed",
@@ -60,7 +66,6 @@ function ExpenseDetails() {
       "image/jpeg": [],
       "image/png": [],
       "image/webp": [],
-      "image/gif": [],
     },
     maxFiles: 1,
     disabled: uploading,
@@ -215,7 +220,7 @@ function ExpenseDetails() {
                     ? "Drop the photo here…"
                     : "Drag a photo of the receipt here, or click to choose one"}
               </p>
-              <p className="text-xs text-gray-400">JPEG, PNG, WebP or GIF, up to 5 MB</p>
+              <p className="text-xs text-gray-400">JPEG, PNG or WebP, up to 5 MB</p>
             </div>
           )}
         </div>

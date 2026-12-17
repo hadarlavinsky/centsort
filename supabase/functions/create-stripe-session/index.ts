@@ -64,7 +64,7 @@ Deno.serve(async (req) => {
       throw new Error("No profile found");
     }
 
-    console.log(`🔎 Found profile: ${profile}`);
+    console.log(`🔎 Found profile, plan: ${profile.subscription_plan}`);
     if (!profile?.stripe_customer_id) {
       throw new Error("No Stripe customer found");
     }
@@ -100,8 +100,9 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {
-    console.error("Error in create-stripe-session:", error.message);
-    return new Response(JSON.stringify({ error: error.message }), {
+    const message = (error as Error)?.message ?? String(error);
+    console.error("Error in create-stripe-session:", message);
+    return new Response(JSON.stringify({ error: message }), {
       status: 400,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

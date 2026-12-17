@@ -77,11 +77,17 @@ set search_path = public
 as $$
 begin
   -- Only attempt to delete if there was an image
+  -- The app already deletes the photo through the Storage API. This is a
+  -- backup. Newer Supabase projects refuse direct deletes from storage
+  -- tables, so a failure here must never stop the expense from being deleted.
   if old.receipt_url is not null then
-    -- Delete directly from storage.objects table
-    delete from storage.objects
-    where bucket_id = 'receipts'
-    and name = old.receipt_url;
+    begin
+      delete from storage.objects
+      where bucket_id = 'receipts'
+      and name = old.receipt_url;
+    exception when others then
+      raise notice 'Receipt % not deleted by SQL: %', old.receipt_url, SQLERRM;
+    end;
   end if;
   
   return old;

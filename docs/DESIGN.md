@@ -1,7 +1,12 @@
 # CentSort: Design Document
 
-**Team:** Hadar Lavinsky (1 student)
-**Live app:** _to be added after deployment_ · **GitHub:** <https://github.com/hadarlavinsky/centsort>
+- **Team:** Hadar Lavinsky (team of one)
+- **Course:** Prof. Y. Rosenthal, AI-assisted development, Homework 6
+- **GitHub:** <https://github.com/hadarlavinsky/centsort>
+- **Live app (Vercel):** _added after deployment, see the installation guide, Step K_
+
+**In one sentence:** CentSort is an expense tracker for students: type an expense in five seconds, AI sorts it
+into a category, the receipt photo is kept safely, and the dashboard shows where the month's money went.
 
 ---
 
@@ -58,19 +63,34 @@ CentSort uses a **freemium** model:
 - **Costs are low:** each AI categorization uses OpenAI's small `gpt-4o-mini` model and costs a fraction of a
   cent, and the hosting (Vercel, Supabase) is free at the start.
 
-_In this class project, Stripe runs in test mode: no real payments are taken._
+**A simple estimate.** If 2,000 students use CentSort in the first year and 5% upgrade, that is 100 × $4.99 =
+about $500 a month. OpenAI costs about $0.00002 per expense (a short prompt to `gpt-4o-mini`), so even 100,000
+expenses a month cost about $2. The free tiers of Supabase and Vercel cover the first thousands of users.
+
+_In this class project, Stripe runs in test mode only: no real payments are taken, and only Stripe's test cards
+work._
 
 ## 5. Plans for future versions
 
-1. **Receipt scanning (AI vision).** Take a photo of the receipt, and OpenAI reads it and fills in the amount,
-   store and date by itself. The user only checks and saves.
-2. **Budgets and alerts.** Set a monthly budget per category (for example $200 for food) and get a warning at
-   80% and 100%.
-3. **Export for taxes and reimbursement.** Download a PDF or spreadsheet of a month's or a year's expenses with
-   their receipts, ready for an accountant or an employer (a Premium feature).
-4. **Shared expenses.** Roommates or couples share a group, add expenses, and CentSort works out who owes whom.
-5. **Monthly AI insights.** At the end of each month, a short summary of the user's spending habits with
-   personal tips for saving.
+### Version 2: "Snap it" (receipt scanning and budgets), next semester
+
+- **Receipt scanning with AI vision.** Take a photo of a paper receipt; OpenAI's vision model reads the store,
+  date and total and fills in the form. The user only checks and saves. This removes the last bit of typing.
+- **Budgets and alerts.** A monthly budget per category (for example $200 for food), with a warning at 80% and
+  at 100%, by email or in the app.
+- **Why it helps the business:** scanning is the feature students ask for most, and budgets make them open
+  the app every week. Scanning becomes a Premium feature, which gives free users a second reason to upgrade.
+
+### Version 3: "Share it" (groups, export and insights), the year after
+
+- **Shared expenses.** Roommates or couples share a group, add expenses together, and CentSort works out who
+  owes whom.
+- **Export for taxes and reimbursement.** A PDF or spreadsheet of a month's or a year's expenses with their
+  receipts, ready for an accountant or an employer.
+- **Monthly AI insights.** A short end-of-month summary of spending habits, with personal tips for saving.
+- **Why it helps the business:** groups bring in new users by invitation (each roommate signs up), and export
+  is worth paying for to freelancers, the group that needs receipts most. A **Pro plan at $9.99/month** adds
+  export and unlimited groups.
 
 ## 6. How the app is built (summary)
 
@@ -85,3 +105,24 @@ _In this class project, Stripe runs in test mode: no real payments are taken._
 
 CentSort starts from the architecture of the course's task app (Next.js, Supabase, Stripe, OpenAI, Vercel) and
 changes it for expenses. The developer guide describes the code in detail.
+
+| Requirement | Where to see it |
+| --- | --- |
+| Original new-business app | Sections 1 to 5 of this document |
+| Next.js + Supabase + GitHub + Vercel | `app/`, `supabase/`, the GitHub repository, the Vercel URL above |
+| Supabase database and Storage | `supabase/migrations/` (tables, RLS, the private `receipts` bucket) |
+| Google OAuth | `hooks/useAuth.ts` (`signInWithOAuth({ provider: "google" })`), `components/LoginForm.tsx` |
+| Useful OpenAI feature | `supabase/functions/create-expense-with-ai/index.ts` |
+| Stripe in test mode | `supabase/functions/create-stripe-session`, `supabase/functions/stripe-webhook` |
+
+## 7. Submission checklist
+
+| Deliverable | File or link |
+| --- | --- |
+| Team names | Hadar Lavinsky (top of this document) |
+| Business design (Markdown) | `docs/DESIGN.md` (this file) |
+| PowerPoint with screenshots | `CentSort-HW6-presentation.pptx` |
+| Demo video, 5 minutes or less | Recorded from `docs/DEMO_SCRIPT.md` |
+| GitHub URL | <https://github.com/hadarlavinsky/centsort> |
+| Vercel URL | Added after deployment |
+| Guides | `docs/INSTALLATION_GUIDE.md`, `docs/USER_GUIDE.md`, `docs/DEVELOPER_GUIDE.md`, `docs/ORAL_EXAM_GUIDE.md` |

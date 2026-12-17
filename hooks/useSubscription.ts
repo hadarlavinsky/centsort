@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { UseSubscriptionReturn } from "@/types/subscription";
+import { DEMO_MODE } from "@/lib/demo";
 
-export function useSubscription(): UseSubscriptionReturn {
+function useStripeSubscription(): UseSubscriptionReturn {
   const [error, setError] = useState<string | null>(null);
   const manageSubscription = async (accessToken: string) => {
     try {
@@ -31,3 +32,16 @@ export function useSubscription(): UseSubscriptionReturn {
     manageSubscription,
   };
 }
+
+// Demo mode: Stripe is not connected, so explain instead of redirecting.
+function useDemoSubscription(): UseSubscriptionReturn {
+  return {
+    manageSubscription: async () => {
+      throw new Error(
+        "Demo mode: Stripe isn't connected. In the real app this button opens Stripe Checkout (test mode) to upgrade to CentSort Premium for $4.99/month."
+      );
+    },
+  };
+}
+
+export const useSubscription = DEMO_MODE ? useDemoSubscription : useStripeSubscription;

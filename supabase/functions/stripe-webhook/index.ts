@@ -42,25 +42,32 @@ Deno.serve(async (req) => {
     switch (event.type) {
       case "checkout.session.completed": {
         const session = event.data.object;
-        await supabase
+        // Only a paid subscription checkout makes the user Premium.
+        if (session.mode !== "subscription" || session.payment_status !== "paid") {
+          console.log("Checkout not paid yet, plan unchanged");
+          break;
+        }
+        const { error: upgradeError } = await supabase
           .from("profiles")
           .update({
             subscription_plan: "premium",
             updated_at: new Date().toISOString(),
           })
           .eq("stripe_customer_id", session.customer);
+        if (upgradeError) throw upgradeError;
         break;
       }
 
       case "customer.subscription.deleted": {
         const subscription = event.data.object;
-        await supabase
+        const { error: downgradeError } = await supabase
           .from("profiles")
           .update({
             subscription_plan: "free",
             updated_at: new Date().toISOString(),
           })
           .eq("stripe_customer_id", subscription.customer);
+        if (downgradeError) throw downgradeError;
         break;
       }
     }
@@ -68,7 +75,13 @@ Deno.serve(async (req) => {
     console.log("✅ Webhook processed successfully");
     return new Response(JSON.stringify({ received: true }));
   } catch (error) {
-    console.error("Error in stripe-webhook:", error.message);
-    return new Response(JSON.stringify({ error: error.message }));
+    // A wrong signature or a failed update answers 400, so Stripe shows the
+    // failure in its dashboard and retries the event later.
+    const message = (error as Error)?.message ?? String(error);
+    console.error("Error in stripe-webhook:", message);
+    return new Response(JSON.stringify({ error: message }), {
+      status: 400,
+      headers: { "Content-Type": "application/json" },
+    });
   }
 });

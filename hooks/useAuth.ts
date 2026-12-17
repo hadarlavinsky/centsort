@@ -2,8 +2,9 @@ import { useState, useEffect } from "react";
 import { User } from "@/types/models";
 import { UseAuthReturn } from "@/types/auth";
 import { createBrowserClient } from "@supabase/ssr";
+import { DEMO_MODE, DEMO_EMAIL, demoUser, setDemoState, useDemoState } from "@/lib/demo";
 
-export function useAuth(): UseAuthReturn {
+function useSupabaseAuth(): UseAuthReturn {
   const supabase = createBrowserClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
@@ -176,3 +177,42 @@ export function useAuth(): UseAuthReturn {
     clearError,
   };
 }
+
+// Demo mode (lib/demo.ts): a pretend signed-in student, no Supabase.
+function useDemoAuth(): UseAuthReturn {
+  const demo = useDemoState();
+  const [email, setEmail] = useState(DEMO_EMAIL);
+  const [password, setPassword] = useState("");
+  const [isSignUpMode, setIsSignUpMode] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const signIn = async () => {
+    setError(null);
+    setDemoState({ signedIn: true });
+  };
+
+  return {
+    user: demo.signedIn ? demoUser(demo) : null,
+    session: demo.signedIn ? { access_token: "demo", user: { email: DEMO_EMAIL } } : null,
+    email,
+    password,
+    isLoggedIn: demo.signedIn,
+    isLoading: false,
+    error,
+    isSignUpMode,
+    signOut: async () => setDemoState({ signedIn: false }),
+    handleLogin: async (e: React.FormEvent) => {
+      e.preventDefault();
+      await signIn();
+    },
+    handleGoogleLogin: signIn,
+    handleSignup: signIn,
+    setEmail,
+    setPassword,
+    setIsSignUpMode,
+    clearError: () => setError(null),
+  };
+}
+
+// Which one the app uses is fixed when the app starts, so React always calls
+// the same hooks in the same order.
+export const useAuth = DEMO_MODE ? useDemoAuth : useSupabaseAuth;

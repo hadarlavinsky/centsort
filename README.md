@@ -25,6 +25,8 @@ money went.
 - [Installation guide](docs/INSTALLATION_GUIDE.md): how to set up and run your own copy
 - [User guide](docs/USER_GUIDE.md): how to use CentSort
 - [Developer guide](docs/DEVELOPER_GUIDE.md): how the code is organized and how to change it
+- [Oral exam guide](docs/ORAL_EXAM_GUIDE.md): the code explained in plain English, with practice questions
+- [Demo script](docs/DEMO_SCRIPT.md): the storyboard for the 5-minute demo video
 
 ## Tech stack
 
