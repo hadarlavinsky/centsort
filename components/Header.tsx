@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Wallet, LogOut, UserCircle } from "lucide-react";
+import { Wallet, LogOut, UserCircle, Coins } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 
@@ -15,8 +15,8 @@ const Header = () => {
   const navLink = (href: string, label: string, Icon: typeof UserCircle) => (
     <Link
       href={href}
-      className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors hover:bg-gray-100 ${
-        pathname === href ? "bg-gray-100 text-gray-900" : "text-gray-600"
+      className={`flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-slate-100 ${
+        pathname === href ? "bg-emerald-50 text-emerald-800" : "text-slate-600"
       }`}
     >
       <Icon className="h-4 w-4" />
@@ -25,13 +25,14 @@ const Header = () => {
   );
 
   return (
-    <header className="bg-white shadow-sm">
-      <div className="container mx-auto flex items-center justify-between px-4 py-3">
+    <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href={isLoggedIn ? "/dashboard" : "/"}
-          className="text-xl font-bold text-gray-900"
+          className="flex items-center gap-2 text-xl font-bold tracking-tight text-slate-900"
         >
-          CentSort
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-emerald-700 text-white shadow-sm"><Coins className="h-5 w-5" /></span>
+          <span>CentSort<span className="text-emerald-700">.</span></span>
         </Link>
 
         {isLoggedIn && (
@@ -42,10 +43,10 @@ const Header = () => {
               <Link
                 href="/profile"
                 title="Your plan"
-                className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
+                className={`rounded-full border px-3 py-1.5 text-xs font-semibold capitalize ${
                   user.subscription_plan === "premium"
-                    ? "bg-violet-100 text-violet-700"
-                    : "bg-gray-100 text-gray-600"
+                    ? "border-violet-200 bg-violet-50 text-violet-700"
+                    : "border-slate-200 bg-slate-50 text-slate-600"
                 }`}
               >
                 {user.subscription_plan ?? "free"}

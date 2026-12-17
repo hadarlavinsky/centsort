@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, PlusCircle, Receipt } from "lucide-react";
+import { ChevronLeft, ChevronRight, PlusCircle, Receipt, CalendarDays, TrendingUp } from "lucide-react";
 import { useExpenseManager } from "@/hooks/useExpenseManager";
 import { Button } from "@/components/ui/button";
 import { ExpenseForm } from "@/components/ExpenseForm";
@@ -61,11 +61,15 @@ export default function Dashboard() {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold">Your Expenses</h1>
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700"><TrendingUp className="h-4 w-4" /> Your money, at a glance</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Your expenses</h1>
+          <p className="mt-2 text-sm text-slate-500">A clear view of what you’ve spent and where it went.</p>
+        </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
-            <Button>
+            <Button className="h-11 rounded-xl bg-emerald-700 px-5 shadow-sm hover:bg-emerald-800">
               <PlusCircle className="mr-2 h-4 w-4" />
               Add expense
             </Button>
@@ -82,21 +86,22 @@ export default function Dashboard() {
         </Dialog>
       </div>
 
-      <div className="mb-3 flex items-center gap-2">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <span className="mr-1 grid h-9 w-9 place-items-center rounded-xl bg-white text-slate-500 shadow-sm ring-1 ring-slate-200"><CalendarDays className="h-4 w-4" /></span>
         <Button
           variant="outline"
           size="icon"
-          className="h-8 w-8"
+          className="h-9 w-9 rounded-xl border-slate-200 bg-white"
           onClick={() => setMonthOffset((o) => o - 1)}
           aria-label="Previous month"
         >
           <ChevronLeft className="h-4 w-4" />
         </Button>
-        <span className="min-w-[140px] text-center font-medium">{month.label}</span>
+        <span className="min-w-[140px] text-center text-sm font-semibold text-slate-700">{month.label}</span>
         <Button
           variant="outline"
           size="icon"
-          className="h-8 w-8"
+          className="h-9 w-9 rounded-xl border-slate-200 bg-white"
           onClick={() => setMonthOffset((o) => o + 1)}
           disabled={monthOffset >= 0}
           aria-label="Next month"
@@ -104,7 +109,7 @@ export default function Dashboard() {
           <ChevronRight className="h-4 w-4" />
         </Button>
         {monthOffset !== 0 && (
-          <Button variant="ghost" size="sm" onClick={() => setMonthOffset(0)}>
+          <Button variant="ghost" size="sm" className="rounded-full text-emerald-800" onClick={() => setMonthOffset(0)}>
             This month
           </Button>
         )}
@@ -113,17 +118,16 @@ export default function Dashboard() {
       <MonthSummary expenses={monthExpenses} monthLabel={month.label} />
 
       {isLoading ? (
-        <div className="rounded-md border p-8 text-center text-gray-500">Loading…</div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500 shadow-sm">Loading your expenses…</div>
       ) : monthExpenses.length > 0 ? (
-        <div className="rounded-md border">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <ExpenseList expenses={monthExpenses} onDelete={deleteExpense} />
         </div>
       ) : (
-        <div className="rounded-md border p-8 text-center">
-          <Receipt className="mx-auto mb-4 h-8 w-8 text-gray-400" />
-          <p className="text-gray-500">
-            No expenses in {month.label}. Click <b>Add expense</b> to log one.
-          </p>
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center shadow-sm">
+          <span className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-700"><Receipt className="h-5 w-5" /></span>
+          <h2 className="text-base font-semibold text-slate-900">Nothing logged for {month.label}</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">Your monthly overview will fill in as you add purchases. It only takes a moment to log one.</p>
         </div>
       )}
     </div>

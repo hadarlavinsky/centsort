@@ -5,8 +5,8 @@ in a few seconds (amount, store, date), and OpenAI sorts it into a category for 
 a photo of the receipt so it's never lost, and see each month's total and where the
 money went.
 
-**Made by:** Hadar Lavinsky
-**Live app:** _to be added after deployment_
+**Team:** Hadar Lavinsky and Abraham Gabbay
+**Live app:** <https://centsort.vercel.app>
 
 ## Features
 

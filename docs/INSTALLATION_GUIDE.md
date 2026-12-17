@@ -152,6 +152,9 @@ git push
 
 ## Step K: Put it online with Vercel
 
+CentSort is currently deployed at <https://centsort.vercel.app>. The steps below are for connecting a
+fresh copy or updating its deployment.
+
 Do this only when Step I works on your computer. Deploying makes the app **public**: anyone with the link can
 open the sign-in page.
 

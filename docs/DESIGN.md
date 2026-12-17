@@ -1,9 +1,9 @@
 # CentSort: Design Document
 
-- **Team:** Hadar Lavinsky (team of one)
+- **Team:** Hadar Lavinsky and Abraham Gabbay
 - **Course:** Prof. Y. Rosenthal, AI-assisted development, Homework 6
 - **GitHub:** <https://github.com/hadarlavinsky/centsort>
-- **Live app (Vercel):** _added after deployment, see the installation guide, Step K_
+- **Live app (Vercel):** <https://centsort.vercel.app>
 
 **In one sentence:** CentSort is an expense tracker for students: type an expense in five seconds, AI sorts it
 into a category, the receipt photo is kept safely, and the dashboard shows where the month's money went.
@@ -119,10 +119,10 @@ changes it for expenses. The developer guide describes the code in detail.
 
 | Deliverable | File or link |
 | --- | --- |
-| Team names | Hadar Lavinsky (top of this document) |
+| Team names | Hadar Lavinsky and Abraham Gabbay (top of this document) |
 | Business design (Markdown) | `docs/DESIGN.md` (this file) |
 | PowerPoint with screenshots | `CentSort-HW6-presentation.pptx` |
 | Demo video, 5 minutes or less | Recorded from `docs/DEMO_SCRIPT.md` |
 | GitHub URL | <https://github.com/hadarlavinsky/centsort> |
-| Vercel URL | Added after deployment |
+| Vercel URL | <https://centsort.vercel.app> |
 | Guides | `docs/INSTALLATION_GUIDE.md`, `docs/USER_GUIDE.md`, `docs/DEVELOPER_GUIDE.md`, `docs/ORAL_EXAM_GUIDE.md` |

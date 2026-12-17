@@ -38,25 +38,25 @@ export function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
 
   return (
     <Table>
-      <TableHeader>
+      <TableHeader className="bg-slate-50/80">
         <TableRow className="hover:bg-transparent">
-          <TableHead className="w-[120px] py-2">Date</TableHead>
-          <TableHead className="py-2">Store</TableHead>
-          <TableHead className="w-[150px] py-2">Category</TableHead>
-          <TableHead className="w-[110px] py-2 text-right">Amount</TableHead>
-          <TableHead className="w-[90px] py-2 text-right">Actions</TableHead>
+          <TableHead className="w-[120px] px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Date</TableHead>
+          <TableHead className="py-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Store</TableHead>
+          <TableHead className="w-[150px] py-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Category</TableHead>
+          <TableHead className="w-[110px] py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-slate-400">Amount</TableHead>
+          <TableHead className="w-[90px] py-3 pr-5 text-right text-[11px] font-semibold uppercase tracking-wider text-slate-400">Actions</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {expenses.map((expense) => (
-          <TableRow key={expense.expense_id} className="hover:bg-muted/50">
-            <TableCell className="whitespace-nowrap py-2 text-gray-600">
+          <TableRow key={expense.expense_id} className="transition-colors hover:bg-emerald-50/35">
+            <TableCell className="whitespace-nowrap px-5 py-4 text-sm text-slate-500">
               {formatDay(expense.expense_date)}
             </TableCell>
-            <TableCell className="py-2">
+            <TableCell className="py-4">
               <Link
                 href={`/expense?id=${expense.expense_id}`}
-                className="font-medium hover:underline"
+                className="font-semibold text-slate-800 transition-colors hover:text-emerald-800 hover:underline"
               >
                 {expense.store}
               </Link>
@@ -67,16 +67,16 @@ export function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
                 />
               )}
               {expense.note && (
-                <p className="max-w-xs truncate text-xs text-gray-500">{expense.note}</p>
+                <p className="mt-0.5 max-w-xs truncate text-xs text-slate-400">{expense.note}</p>
               )}
             </TableCell>
-            <TableCell className="py-2">
+            <TableCell className="py-4">
               <CategoryBadge category={expense.category} />
             </TableCell>
-            <TableCell className="whitespace-nowrap py-2 text-right font-semibold tabular-nums">
+            <TableCell className="whitespace-nowrap py-4 text-right font-semibold tabular-nums text-slate-900">
               {formatMoney(Number(expense.amount))}
             </TableCell>
-            <TableCell className="py-2 text-right">
+            <TableCell className="py-3 pr-5 text-right">
               <Button variant="ghost" size="icon" asChild className="h-8 w-8">
                 <Link href={`/expense?id=${expense.expense_id}`}>
                   <Edit className="h-4 w-4" />

@@ -6,6 +6,38 @@ body {
   font-family: Inter, Arial, Helvetica, sans-serif;
 }
 
+::selection {
+  background: #bbf7d0;
+  color: #14532d;
+}
+
+.bubble-button {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-shadow: 0 2px 5px rgb(15 23 42 / 0.08), 0 8px 20px -12px rgb(15 23 42 / 0.25);
+  transform: translateZ(0);
+}
+
+.bubble-button:hover:not(:disabled) {
+  background-image:
+    radial-gradient(circle at 12% 45%, rgb(255 255 255 / 0.18) 0 3px, transparent 4px),
+    radial-gradient(circle at 20% 70%, rgb(255 255 255 / 0.13) 0 2px, transparent 3px),
+    radial-gradient(circle at 83% 28%, rgb(255 255 255 / 0.16) 0 4px, transparent 5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+button, a, input, textarea, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
